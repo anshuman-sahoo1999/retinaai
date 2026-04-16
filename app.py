@@ -66,15 +66,16 @@ def predict():
         return jsonify({"error": "No selected file"}), 400
     
     if file and allowed_file(file.filename):
-        filename = secure_filename(file.filename)
-        # Add timestamp to avoid cache issues
-        filename = f"{int(time.time())}_{filename}"
-        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-        file.save(filepath)
+        # On Vercel, the filesystem is read-only outside of /tmp.
+        # Since this is a live app, we'll simulate processing without permanent storage.
+        # In a real app, you would use file.read() here to get bytes for the model.
         
-        # Run inference
-        result = simulate_inference(filepath)
-        result['image_url'] = f"/static/uploads/{filename}"
+        # Run inference (simulated)
+        result = simulate_inference(None) 
+        
+        # We'll return a placeholder or dummy URL since we're not saving.
+        # For the demo, we'll just not show the saved image or use a base64 if needed.
+        result['image_url'] = "" 
         
         return jsonify(result)
     

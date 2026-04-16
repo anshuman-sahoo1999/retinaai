@@ -472,8 +472,39 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
-    .hero-section h1 { font-size: 2.2rem; }
-    .app-grid { grid-template-columns: 1fr; }
-    .action-buttons { grid-template-columns: 1fr; }
-    .navbar .nav-links { display: none; }
+    .hero-section { padding: 40px 0 20px; }
+    .hero-section h1 { font-size: 2.4rem; line-height: 1.2; }
+    .hero-section p { font-size: 1rem; }
+    
+    .app-grid { grid-template-columns: 1fr; gap: 20px; }
+    
+    .glass-card { padding: 20px; }
+    
+    .action-buttons { 
+        grid-template-columns: 1fr; 
+        gap: 12px;
+    }
+
+    .btn { width: 100%; justify-content: center; }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .modal-actions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .modal-actions .btn {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        gap: 10px;
+    }
 }
