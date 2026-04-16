@@ -128,12 +128,16 @@
     <div id="cameraModal" class="modal">
         <div class="modal-content glass-card">
             <h3>Camera Capture</h3>
+            <p class="focus-tip"><i class="fas fa-info-circle"></i> Keep phone 10-15cm away for sharp focus.</p>
             <div class="video-container">
                 <video id="video" autoplay playsinline></video>
                 <canvas id="canvas" style="display:none;"></canvas>
             </div>
             <div class="modal-actions">
                 <button class="btn btn-secondary" onclick="closeCamera()">Cancel</button>
+                <button class="btn btn-secondary" id="switchCameraBtn">
+                    <i class="fas fa-sync"></i> Switch
+                </button>
                 <button class="btn btn-primary" id="captureBtn">Take Photo</button>
             </div>
         </div>

@@ -74,22 +74,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const cameraBtn = document.getElementById('cameraBtn');
     const video = document.getElementById('video');
     const captureBtn = document.getElementById('captureBtn');
+    const switchCameraBtn = document.getElementById('switchCameraBtn');
 
-    cameraBtn.onclick = async () => {
+    let currentStream = null;
+    let facingMode = "environment"; // Default to back camera
+
+    async function startCamera() {
+        if (currentStream) {
+            currentStream.getTracks().forEach(track => track.stop());
+        }
+
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-            video.srcObject = stream;
+            const constraints = {
+                video: {
+                    facingMode: facingMode,
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 },
+                    // Try to enable autofocus if supported
+                    focusMode: { ideal: "continuous" }
+                }
+            };
+            currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+            video.srcObject = currentStream;
             cameraModal.classList.add('active');
         } catch (err) {
-            alert('Camera access denied or not available. Please use file upload.');
-            console.error(err);
+            console.error("Camera error:", err);
+            alert('Camera access denied or resolution not supported.');
         }
+    }
+
+    cameraBtn.onclick = () => {
+        facingMode = "environment";
+        startCamera();
+    };
+
+    switchCameraBtn.onclick = () => {
+        facingMode = facingMode === "user" ? "environment" : "user";
+        startCamera();
     };
 
     window.closeCamera = () => {
-        const stream = video.srcObject;
-        if (stream) {
-            stream.getTracks().forEach(track => track.stop());
+        if (currentStream) {
+            currentStream.getTracks().forEach(track => track.stop());
+            currentStream = null;
         }
         cameraModal.classList.remove('active');
     };
