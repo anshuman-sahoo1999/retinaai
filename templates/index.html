@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetinaAI | Advanced Diabetic Retinopathy Detection</title>
+    <meta name="description" content="AI-powered diagnostic tool for instant, accurate Diabetic Retinopathy detection using fundus images.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-eye"></i>
+                <span>Retina<span>AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Analyze</a>
+                <a href="#">Technology</a>
+                <a href="#">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>Precision Eye Diagnostics <span>Powered by AI</span></h1>
+            <p>Upload a fundus image for instantaneous, high-accuracy analysis of Diabetic Retinopathy stages.</p>
+        </section>
+
+        <div class="app-grid">
+            <!-- Upload Panel -->
+            <div class="glass-card upload-panel">
+                <div class="panel-header">
+                    <i class="fas fa-file-medical"></i>
+                    <h2>Patient Fundus Scan</h2>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <div class="icon-pulse">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>Drag and drop fundus image or <span>Browse files</span></p>
+                        <small>Supports JPG, PNG, JPEG (High Res Recommended)</small>
+                    </div>
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <img id="imagePreview" src="#" alt="Fundus Preview">
+                        <button class="remove-btn" id="removeBtn"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="cameraBtn">
+                        <i class="fas fa-camera"></i> Capture Mobile
+                    </button>
+                    <button class="btn btn-primary" id="analyzeBtn" disabled>
+                        <i class="fas fa-microscope"></i> Run AI Analysis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analysis Panel -->
+            <div class="glass-card analysis-panel" id="analysisPanel">
+                <div class="panel-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Diagnostic Report</h2>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-clipboard-check"></i>
+                    <p>Analysis results will appear here after image processing.</p>
+                </div>
+
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Neural Network in progress...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    <div class="diagnosis-badge" id="diagnosisBadge">
+                        Moderate NPDR
+                    </div>
+                    
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <span class="label">Accuracy Level</span>
+                            <span class="value" id="confidenceValue">98.4%</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="label">Report ID</span>
+                            <span class="value" id="reportId">#DR-8291</span>
+                        </div>
+                    </div>
+
+                    <div class="info-group">
+                        <label>Clinical Summary</label>
+                        <p id="clinicalSummary">Based on the deep learning analysis, we have detected signs consistent with the specified stage. Clinical correlation by an ophthalmologist is recommended.</p>
+                    </div>
+
+                    <div class="report-footer">
+                        <button class="btn btn-outline" onclick="window.print()">
+                            <i class="fas fa-download"></i> Download Report
+                        </button>
+                        <span class="timestamp" id="reportTime">2026-04-16 17:25</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 RetinaAI Diagnostics. Research Use Only.</p>
+    </footer>
+
+    <!-- Camera Modal (Simulated for this demo) -->
+    <div id="cameraModal" class="modal">
+        <div class="modal-content glass-card">
+            <h3>Camera Capture</h3>
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeCamera()">Cancel</button>
+                <button class="btn btn-primary" id="captureBtn">Take Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

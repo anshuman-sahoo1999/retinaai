@@ -1,0 +1,6 @@
+Flask==2.2.2
+Werkzeug==2.2.2
+# For real implementation, uncomment these:
+# tensorflow==2.11.0
+# pillow==9.3.0
+# numpy==1.23.5
